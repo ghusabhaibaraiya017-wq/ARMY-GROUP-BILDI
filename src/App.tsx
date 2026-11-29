@@ -34,6 +34,8 @@ export default function App() {
   const [category,setCategory] = useState('')
   const [search,setSearch] = useState('')
   const [posts,setPosts] = useState<Post[]>([])
+  const [banners,setBanners] = useState<any[]>([])
+  const [bannerIndex,setBannerIndex] = useState(0)
   const [loading,setLoading] = useState(true)
   const [dark,setDark] = useState(() => localStorage.getItem('agb-theme') === 'dark')
   const [selected,setSelected] = useState<Post|null>(null)
@@ -79,6 +81,31 @@ export default function App() {
     return () => { active = false }
   },[language])
 
+  useEffect(() => {
+    if (!supabase) { setBanners([]); return }
+    let active = true
+    async function fetchBanners() {
+      const {data,error} = await supabase
+        .from('posts')
+        .select('id,original_title,source_url,categories!inner(name,slug),media(file_name,object_path,media_type,alt_text,is_public)')
+        .eq('categories.slug','photo')
+        .eq('status','published').not('published_at','is',null)
+        .lte('published_at',new Date().toISOString())
+        .order('published_at',{ascending:false}).limit(20)
+      if (!active) return
+      if (error) { setBanners([]); return }
+      setBanners((data || []).filter((item:any) => item.source_url && item.media?.some((m:any)=>m.media_type==='image'&&m.is_public)))
+    }
+    fetchBanners()
+    return () => { active = false }
+  },[])
+
+  useEffect(() => {
+    if (banners.length < 2) { setBannerIndex(0); return }
+    const timer = window.setInterval(() => setBannerIndex(index => (index + 1) % banners.length),2000)
+    return () => window.clearInterval(timer)
+  },[banners.length])
+
   const visible = useMemo(() => posts.filter(p =>
     (!category || p.categories?.slug === category) &&
     ((p.translatedTitle || p.original_title).toLowerCase().includes(search.toLowerCase()) ||
@@ -105,6 +132,16 @@ export default function App() {
         <p className="eyebrow">ભારત માટે વિશ્વસનીય માહિતી</p>
         <h1>માહિતી દરેક માટે.<br/><em>દરેક ભાષામાં.</em></h1>
         <p className="hero-copy">યુવાનો, વિદ્યાર્થીઓ, ખેડૂતો અને નોકરી શોધનારાઓ માટે ઉપયોગી માહિતી એક જ જગ્યાએ.</p>
+        {banners.length>0&&<div className="home-banner" aria-label="પ્રમોશનલ બેનર">
+          {banners.map((banner:any,index:number)=>{
+            const image=banner.media?.find((m:any)=>m.media_type==='image'&&m.is_public)
+            const imageUrl=image?mediaUrl(image):''
+            return <a key={banner.id} className={index===bannerIndex?'banner-slide active':'banner-slide'} href={banner.source_url} target="_blank" rel="noopener noreferrer" aria-label={banner.original_title} style={{pointerEvents:index===bannerIndex?'auto':'none'}}>
+              <img src={imageUrl} alt={image?.alt_text||banner.original_title} loading={index===bannerIndex?'eager':'lazy'}/>
+            </a>
+          })}
+          {banners.length>1&&<div className="banner-dots">{banners.map((banner:any,index:number)=><button key={banner.id} className={index===bannerIndex?'active':''} onClick={()=>setBannerIndex(index)} aria-label={`બેનર ${index+1} જુઓ`}/>)}</div>}
+        </div>}
         <div className="search-box"><span>⌕</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="નોકરી, યોજના, શિક્ષણ વિશે શોધો..." /></div>
       </section>
       <section className="section">
