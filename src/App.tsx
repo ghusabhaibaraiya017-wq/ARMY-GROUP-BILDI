@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
 import ExtraMenu from './ExtraMenu'
+import { tr } from './i18n'
 
 const languages = [
   ['gu','ગુજરાતી'],['hi','हिन्दी'],['bn','বাংলা'],['mr','मराठी'],['ta','தமிழ்'],['te','తెలుగు'],
@@ -61,7 +62,7 @@ export default function App() {
         .order('published_at',{ascending:false}).limit(100)
       if (!active) return
       if (error) {
-        setNotice('માહિતી લોડ થઈ શકી નથી. કૃપા કરીને ઇન્ટરનેટ કનેક્શન તપાસો.')
+        setNotice(tr(language,'networkError'))
         setPosts([])
       } else {
         let rows = (data || []) as unknown as Post[]
@@ -125,32 +126,32 @@ export default function App() {
     <div className="language-welcome">
       <img src="/agb-logo.svg" alt="ARMY GROUP BILDI"/>
       <p className="language-kicker">ARMY GROUP BILDI</p>
-      <h1>તમારી ભાષા પસંદ કરો</h1>
+      <h1>{tr('gu','choose')}</h1>
       <p className="language-subtitle">Choose your language • अपनी भाषा चुनें</p>
       <div className="language-choice-grid">
         {languages.map(([code,name])=><button key={code} onClick={()=>chooseLanguage(code)}>{name}<span>{code.toUpperCase()}</span></button>)}
       </div>
-      <small>ભાષા પસંદ કર્યા પછી જ App શરૂ થશે. તમે પછી પણ ભાષા બદલી શકશો.</small>
+      <small>{tr('gu','chooseHint')}</small>
     </div>
   </main>
 
   return <main className={dark?'app dark':'app'}>
-    {showSplash&&<div className="splash-screen splash-jet"><div className="splash-tricolor"><i/><i/><i/></div><div className="jet-trail"/><div className="fighter-jet" aria-hidden="true">✈</div><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span><small className="splash-tagline">સેવા • સમર્પણ • એકતા</small></div>}
+    {showSplash&&<div className="splash-screen splash-jet"><div className="splash-tricolor"><i/><i/><i/></div><div className="jet-trail"/><div className="fighter-jet" aria-hidden="true">✈</div><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><strong>ARMY GROUP BILDI</strong><span>{tr(language,'tagline')}</span><small className="splash-tagline">સેવા • સમર્પણ • એકતા</small></div>}
     <header className="topbar">
       <img className="brand-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/>
       <div className="brand"><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span></div>
-      <div className="top-actions"><a className="about-shortcut" href="#about">અમારા વિશે</a>
-        <select aria-label="ભાષા પસંદ કરો" value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(([code,name])=><option key={code} value={code}>{name}</option>)}</select>
-        <button className="icon-button" onClick={()=>setDark(!dark)} aria-label="થીમ બદલો">{dark?'☀️':'🌙'}</button>
+      <div className="top-actions"><a className="about-shortcut" href="#about">{tr(language,'about')}</a>
+        <select aria-label={tr(language,'language')} value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(([code,name])=><option key={code} value={code}>{name}</option>)}</select>
+        <button className="icon-button" onClick={()=>setDark(!dark)} aria-label={tr(language,'theme')}>{dark?'☀️':'🌙'}</button>
       </div>
     </header>
 
     {!category && <>
       <section className="hero">
         <div className="flag-line"><i/><i/><i/></div>
-        <p className="eyebrow">ભારત માટે વિશ્વસનીય માહિતી</p>
-        <h1>માહિતી દરેક માટે.<br/><em>દરેક ભાષામાં.</em></h1>
-        <p className="hero-copy">યુવાનો, વિદ્યાર્થીઓ, ખેડૂતો અને નોકરી શોધનારાઓ માટે ઉપયોગી માહિતી એક જ જગ્યાએ.</p>
+        <p className="eyebrow">{tr(language,'heroEyebrow')}</p>
+        <h1>{tr(language,'heroTitle')}<br/><em>{tr(language,'heroTitle2')}</em></h1>
+        <p className="hero-copy">{tr(language,'heroCopy')}</p>
         {banners.length>0&&<div className="home-banner" aria-label="પ્રમોશનલ બેનર">
           {banners.map((banner:any,index:number)=>{
             const image=banner.media?.find((m:any)=>m.media_type==='image'&&m.is_public)
@@ -161,10 +162,10 @@ export default function App() {
           })}
           {banners.length>1&&<div className="banner-dots">{banners.map((banner:any,index:number)=><button key={banner.id} className={index===bannerIndex?'active':''} onClick={()=>setBannerIndex(index)} aria-label={`બેનર ${index+1} જુઓ`}/>)}</div>}
         </div>}
-        <div className="search-box"><span>⌕</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="નોકરી, યોજના, શિક્ષણ વિશે શોધો..." /></div>
+        <div className="search-box"><span>⌕</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={tr(language,'search')} /></div>
       </section>
       <section className="section">
-        <div className="section-heading"><div><p className="eyebrow">તમારા માટે</p><h2>મુખ્ય વિભાગો</h2></div><span className="language-pill">{activeLanguage}</span></div>
+        <div className="section-heading"><div><p className="eyebrow">{tr(language,'forYou')}</p><h2>{tr(language,'mainSections')}</h2></div><span className="language-pill">{activeLanguage}</span></div>
         <div className="category-grid">{categories.map(item=><button key={item.slug} onClick={()=>setCategory(item.slug)} className={'category-card category-'+item.color}>
           <span className="category-icon">{item.icon}</span><b>{item.label}</b><small>માહિતી જુઓ ↗</small>
         </button>)}</div>
@@ -173,14 +174,14 @@ export default function App() {
 
     <section className="section feed-section">
       <div className="section-heading">
-        <div><p className="eyebrow">{category?'વિભાગની માહિતી':'નવીનતમ અપડેટ'}</p><h2>{category?(activeCategory?.label || 'વિભાગ')+' — માહિતી':'તાજેતરની માહિતી'}</h2></div>
-        {category&&<button className="text-button" onClick={()=>{setCategory('');setSearch('')}}>← હોમ પર પાછા</button>}
+        <div><p className="eyebrow">{category?tr(language,'sectionInfo'):tr(language,'latest')}</p><h2>{category?(activeCategory?.label || tr(language,'sectionInfo'))+' — '+tr(language,'sectionPosts'):tr(language,'recent')}</h2></div>
+        {category&&<button className="text-button" onClick={()=>{setCategory('');setSearch('')}}>{'← '+tr(language,'back')}</button>}
       </div>
-      {category&&<div className="category-detail-banner"><span className="detail-icon">{activeCategory?.icon}</span><div><b>{activeCategory?.label}</b><p>આ વિભાગને લગતી નવી માહિતી, યોજનાઓ અને ઉપયોગી અપડેટ્સ અહીં મળશે.</p></div></div>}
+      {category&&<div className="category-detail-banner"><span className="detail-icon">{activeCategory?.icon}</span><div><b>{activeCategory?.label}</b><p>{tr(language,'noContent')}</p></div></div>}
       {notice&&<div className="notice">{notice}</div>}
-      {loading&&<p className="muted">માહિતી લોડ થઈ રહી છે...</p>}
-      {!loading&&supabase&&visible.length===0&&<div className="empty"><span>📭</span><b>હજુ પ્રકાશિત માહિતી ઉપલબ્ધ નથી</b><p>નવી માહિતી પ્રકાશિત થતાં અહીં દેખાશે.</p></div>}
-      {!supabase&&<div className="notice">સર્વર કનેક્શન ઉપલબ્ધ નથી. કૃપા કરીને પછી ફરી પ્રયાસ કરો.</div>}
+      {loading&&<p className="muted">{tr(language,'loading')}</p>}
+      {!loading&&supabase&&visible.length===0&&<div className="empty"><span>📭</span><b>{tr(language,'empty')}</b><p>{tr(language,'emptyHint')}</p></div>}
+      {!supabase&&<div className="notice">{tr(language,'noServer')}</div>}
       <div className="post-grid">{visible.map(post=>{
         const image=post.media?.find(m=>m.media_type==='image'&&m.is_public)
         const pdfs=post.media?.filter(m=>m.media_type==='pdf'&&m.is_public) || []
@@ -190,15 +191,15 @@ export default function App() {
             <span className="post-category">{post.categories?.name || 'માહિતી'}</span>
             <h3>{post.translatedTitle || post.original_title}</h3>
             <p>{post.translatedDescription || post.original_description}</p>
-            <div className="post-card-footer"><small>{post.published_at?new Date(post.published_at).toLocaleDateString('gu-IN'):''}</small><button className="read-more" onClick={()=>setSelected(post)}>વધુ વાંચો ↗</button></div>
+            <div className="post-card-footer"><small>{post.published_at?new Date(post.published_at).toLocaleDateString('gu-IN'):''}</small><button className="read-more" onClick={()=>setSelected(post)}>{tr(language,'readMore')} ↗</button></div>
             {pdfs.length>0&&<div className="pdf-links">{pdfs.map(pdf=><a key={pdf.object_path} href={mediaUrl(pdf)} target="_blank" rel="noreferrer">📄 {pdf.file_name} જુઓ</a>)}</div>}
           </div>
         </article>
       } )}</div>
     </section>
 
-    <section className="about-section" id="about"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><p className="eyebrow">અમારા વિશે</p><h2>ARMY GROUP BILDI</h2><p>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ. યુવાનો, વિદ્યાર્થીઓ, ખેડૂતો અને નોકરી શોધનારાઓ સુધી ઉપયોગી માહિતી પહોંચાડવાનો અમારો પ્રયાસ.</p></div></section>
-    <footer><img className="footer-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><b>ARMY GROUP BILDI</b><span>સાચી માહિતી • દરેક નાગરિક માટે</span></div><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer>
+    <section className="about-section" id="about"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><p className="eyebrow">{tr(language,'about')}</p><h2>ARMY GROUP BILDI</h2><p>{tr(language,'aboutText')}</p></div></section>
+    <footer><img className="footer-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><b>ARMY GROUP BILDI</b><span>{tr(language,'footer')}</span></div><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer>
 
     {selected&&<div className="modal-backdrop" role="presentation" onClick={()=>setSelected(null)}><article className="modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
       <button className="close" onClick={()=>setSelected(null)}>✕</button>
@@ -211,7 +212,7 @@ export default function App() {
       <small>પ્રકાશિત તારીખ: {selected.published_at?new Date(selected.published_at).toLocaleDateString('gu-IN'):'—'}</small>
     </article></div>}
 
-    <nav className="bottom-nav"><button onClick={()=>setShowExtra(true)} aria-label="વધુ સુવિધાઓ" className="extra-menu-button">☰<span>વધુ</span></button><button className={!category?'active':''} onClick={()=>setCategory('')}>⌂<span>હોમ</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>નોકરી</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>યોજનાઓ</span></button><button onClick={()=>setNotice('બુકમાર્ક માટે લોગિન સુવિધા આગળના તબક્કામાં ઉમેરાશે.')}>♡<span>સેવ</span></button></nav>
-    {showExtra&&<ExtraMenu onClose={()=>setShowExtra(false)}/>}
+    <nav className="bottom-nav"><button onClick={()=>setShowExtra(true)} aria-label="વધુ સુવિધાઓ" className="extra-menu-button">☰<span>{tr(language,'more')}</span></button><button className={!category?'active':''} onClick={()=>setCategory('')}>⌂<span>{tr(language,'home')}</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>{tr(language,'jobs')}</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>{tr(language,'schemes')}</span></button><button onClick={()=>setNotice('બુકમાર્ક માટે લોગિન સુવિધા આગળના તબક્કામાં ઉમેરાશે.')}>♡<span>{tr(language,'save')}</span></button></nav>
+    {showExtra&&<ExtraMenu onClose={()=>setShowExtra(false)} language={language}/>}
   </main>
 }
