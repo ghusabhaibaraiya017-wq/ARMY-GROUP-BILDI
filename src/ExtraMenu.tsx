@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
+import { tr } from './i18n'
 
-type Props={onClose:()=>void}
+type Props={onClose:()=>void;language:string}
 const sections=[
  {slug:'about',label:'About',icon:'ℹ️'},{slug:'course',label:'Course',icon:'🎓'},
  {slug:'army-motivation',label:'Special ARMY Motivation',icon:'🇮🇳'},
@@ -18,7 +19,7 @@ const questions=[
  {q:'ભારતના પ્રથમ રાષ્ટ્રપતિ કોણ હતા?',a:['ડૉ. રાજેન્દ્ર પ્રસાદ','જવાહરલાલ નહેરુ','સરદાર પટેલ','ડૉ. આંબેડકર'],correct:0},
  {q:'ભારતનો સ્વતંત્રતા દિવસ ક્યારે ઉજવાય છે?',a:['26 જાન્યુઆરી','2 ઓક્ટોબર','15 ઓગસ્ટ','14 નવેમ્બર'],correct:2}
 ]
-export default function ExtraMenu({onClose}:Props){
+export default function ExtraMenu({onClose,language}:Props){
  const [page,setPage]=useState('menu')
  const [birth,setBirth]=useState('')
  const [answers,setAnswers]=useState<Record<number,number>>({})
@@ -35,12 +36,12 @@ export default function ExtraMenu({onClose}:Props){
  const uploadPhoto=(f?:File)=>{if(!f)return;const reader=new FileReader();reader.onload=()=>setPhoto(String(reader.result||''));reader.readAsDataURL(f)}
  const startTool=(tool:string)=>{setPage(tool);setForm({});setPhoto('');setAnswers({});setResult(false)}
  return <div className="extra-overlay"><section className="extra-panel">
-  <header className="extra-head"><button onClick={()=>page==='menu'?onClose():setPage('menu')}>←</button><h2>{page==='menu'?'વધુ સુવિધાઓ':page==='biodata'?'Make Biodata':page==='resume'?'Make Resume':page==='age'?'Age Calculator':page==='gk'?'GK TEST':page==='content'?sections.find(s=>s.slug===selected)?.label:'PDF Preview'}</h2><button onClick={onClose}>✕</button></header>
+  <header className="extra-head"><button onClick={()=>page==='menu'?onClose():setPage('menu')}>←</button><h2>{page==='menu'?tr(language,'more'):page==='biodata'?'Make Biodata':page==='resume'?'Make Resume':page==='age'?'Age Calculator':page==='gk'?'GK TEST':page==='content'?sections.find(s=>s.slug===selected)?.label:'PDF Preview'}</h2><button onClick={onClose} aria-label="Close">✕</button></header>
   {page==='menu'&&<div className="extra-grid">
-   <button onClick={()=>startTool('biodata')}>📝<b>Make Biodata</b><small>બાયોડેટા બનાવો અને PDF મેળવો</small></button>
+   <button onClick={()=>startTool('biodata')}>📝<b>Make Biodata</b><small>{language==='gu'?'બાયોડેટા બનાવો અને PDF મેળવો':'Create biodata and get PDF'}</small></button>
    <button onClick={()=>startTool('resume')}>📄<b>Make Resume</b><small>Resume બનાવો અને PDF મેળવો</small></button>
-   <button onClick={()=>startTool('age')}>🎂<b>Age Calculator</b><small>જન્મતારીખથી ઉંમર ગણો</small></button>
-   {sections.map(s=><button key={s.slug} onClick={()=>loadSection(s.slug)}>{s.icon}<b>{s.label}</b><small>Admin દ્વારા પ્રકાશિત માહિતી</small></button>)}
+   <button onClick={()=>startTool('age')}>🎂<b>Age Calculator</b><small>{language==='gu'?'જન્મતારીખથી ઉંમર ગણો':'Calculate age from date of birth'}</small></button>
+   {sections.map(s=><button key={s.slug} onClick={()=>loadSection(s.slug)}>{s.icon}<b>{s.label}</b><small>{language==='gu'?'Admin દ્વારા પ્રકાશિત માહિતી':'Information published by Admin'}</small></button>)}
    <button onClick={()=>startTool('gk')}>🧠<b>GK TEST</b><small>ભારતના જનરલ નોલેજની ક્વિઝ</small></button>
   </div>}
   {(page==='biodata'||page==='resume')&&<div className="extra-form">
@@ -51,7 +52,7 @@ export default function ExtraMenu({onClose}:Props){
   </div>}
   {page==='preview'&&<div className="pdf-preview" id="pdf-preview"><div className="pdf-actions"><button className="extra-primary" onClick={downloadPdf}>⬇ PDF Download / Print</button></div><article className="print-sheet"><h1>{form['નામ']||'તમારું નામ'}</h1>{photo&&<img src={photo} alt="Profile"/>}<h2>PERSONAL DETAILS</h2>{Object.entries(form).filter(([,v])=>v).map(([k,v])=><p key={k}><b>{k}:</b> {v}</p>)}</article></div>}
   {page==='age'&&<div className="age-tool"><h3>તમારી જન્મ તારીખ પસંદ કરો</h3><input type="date" max={new Date().toISOString().slice(0,10)} value={birth} onChange={e=>setBirth(e.target.value)}/>{age&&<div className="age-result"><b>{age.y} વર્ષ</b><b>{age.m} મહિના</b><b>{age.day} દિવસ</b></div>}</div>}
-  {page==='gk'&&<div className="gk-tool"><p>દરેક પ્રશ્નનો સાચો જવાબ પસંદ કરો.</p>{questions.map((q,i)=><fieldset key={i}><legend>{i+1}. {q.q}</legend>{q.a.map((a,j)=><label key={j}><input type="radio" name={'q'+i} checked={answers[i]===j} disabled={result} onChange={()=>setAnswers(p=>({...p,[i]:j}))}/>{a}</label>)}</fieldset>)}{!result?<button className="extra-primary" disabled={Object.keys(answers).length!==questions.length} onClick={()=>setResult(true)}>પરિણામ જુઓ</button>:<div className="age-result"><h3>તમારું પરિણામ</h3><b>{questions.filter((q,i)=>answers[i]===q.correct).length} / {questions.length} સાચા જવાબ</b><p>{questions.map((q,i)=><span key={i} className="gk-answer">{i+1}. {answers[i]===q.correct?'✅ સાચો':'❌ ખોટો'} — સાચો જવાબ: {q.a[q.correct]}</span>)}</p><button onClick={()=>{setAnswers({});setResult(false)}}>ફરી ટેસ્ટ આપો</button></div>}</div>}
+  {page==='gk'&&<div className="gk-tool"><p>{language==='gu'?'દરેક પ્રશ્નનો સાચો જવાબ પસંદ કરો.':'Choose the correct answer for each question.'}</p>{questions.map((q,i)=><fieldset key={i}><legend>{i+1}. {q.q}</legend>{q.a.map((a,j)=><label key={j}><input type="radio" name={'q'+i} checked={answers[i]===j} disabled={result} onChange={()=>setAnswers(p=>({...p,[i]:j}))}/>{a}</label>)}</fieldset>)}{!result?<button className="extra-primary" disabled={Object.keys(answers).length!==questions.length} onClick={()=>setResult(true)}>પરિણામ જુઓ</button>:<div className="age-result"><h3>તમારું પરિણામ</h3><b>{questions.filter((q,i)=>answers[i]===q.correct).length} / {questions.length} સાચા જવાબ</b><p>{questions.map((q,i)=><span key={i} className="gk-answer">{i+1}. {answers[i]===q.correct?'✅ સાચો':'❌ ખોટો'} — સાચો જવાબ: {q.a[q.correct]}</span>)}</p><button onClick={()=>{setAnswers({});setResult(false)}}>ફરી ટેસ્ટ આપો</button></div>}</div>}
   {page==='content'&&<div className="content-tool">{loading?<p>માહિતી લોડ થઈ રહી છે...</p>:posts.length===0?<p className="empty-extra">હજુ આ વિભાગમાં Admin Panel દ્વારા માહિતી પ્રકાશિત થઈ નથી.</p>:posts.map(p=><article key={p.id}><h3>{p.original_title}</h3><p>{p.original_description}</p>{p.media?.filter((m:any)=>m.is_public).map((m:any)=><a key={m.object_path} href={supabase?.storage.from('agb-media').getPublicUrl(m.object_path).data.publicUrl} target="_blank" rel="noreferrer">{m.file_name} ખોલો</a>)}</article>)}</div>}
  </section>
  <style>{`
