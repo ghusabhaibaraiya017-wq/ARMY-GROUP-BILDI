@@ -43,3 +43,58 @@
 .dark .post-card,.dark .category-card{background:#17283d;color:#eef4fb;border-color:#2a4058}
 .dark .post-card p{color:#bdc9d5}
 @media(max-width:760px){.post-grid{grid-template-columns:1fr}.post-image{height:190px}.category-card{min-height:135px}}
+
+
+/* ARMY GROUP BILDI — Indian Tricolor visual theme */
+:root{
+  --agb-navy:#12345a;--agb-saffron:#ff9933;--agb-green:#138808;
+  --agb-bg:#f7f9fc;--agb-card:#fff;--agb-text:#172b45;
+  --agb-muted:#718096;--agb-border:#e4eaf1;
+  color-scheme:light;
+}
+body{background:var(--agb-bg)}
+.app{background:var(--agb-bg);color:var(--agb-text)}
+.topbar{background:rgba(255,255,255,.96);border-bottom:1px solid var(--agb-border);box-shadow:0 3px 15px #12345a0b;backdrop-filter:blur(14px)}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#fff,#eaf0f7);box-shadow:4px 5px 9px #12345a20,-3px -3px 8px #fff}
+.brand strong{color:var(--agb-navy)}
+.hero{background:linear-gradient(120deg,#102b50 0%,#174b78 58%,#246b69 100%)}
+.hero:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,var(--agb-saffron) 0 33.33%,#fff 33.33% 66.66%,var(--agb-green) 66.66%)}
+.hero h1 em{color:#ffb45e}
+.eyebrow{color:#d87b20}
+.section-heading h2{color:var(--agb-navy)}
+.language-pill{background:#fff0df;color:#a6530d;border:1px solid #ffdfbd}
+.category-card{border:1px solid #e4eaf1;background:linear-gradient(150deg,#fff 0%,#f5f8fc 100%);border-radius:22px;box-shadow:7px 8px 16px #12345a12,-4px -4px 10px #fff;min-height:158px}
+.category-card:after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:4px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,var(--agb-saffron) 0 33.33%,#fff 33.33% 66.66%,var(--agb-green) 66.66%)}
+.category-card .category-icon{border:1px solid #fff;box-shadow:7px 8px 13px #12345a25,-4px -4px 9px #fff;transform:translateY(0);transition:transform .2s}
+.category-card:hover .category-icon{transform:translateY(-3px) rotate(-2deg)}
+.category-card b{color:var(--agb-navy)}
+.category-blue .category-icon{background:linear-gradient(145deg,#fff1e4,#ffd2a3)}
+.category-purple .category-icon{background:linear-gradient(145deg,#f4f8ff,#c9def7)}
+.category-green .category-icon{background:linear-gradient(145deg,#f0fff0,#b9e8c0)}
+.category-orange .category-icon{background:linear-gradient(145deg,#fff3e5,#ffd4a6)}
+.category-cyan .category-icon{background:linear-gradient(145deg,#e9fbff,#bcecf3)}
+.category-detail-banner{background:linear-gradient(115deg,#12345a,#1b5b72);border:1px solid #ffffff24}
+.post-card{background:var(--agb-card);border:1px solid var(--agb-border);border-radius:20px;box-shadow:0 8px 20px #12345a0c}
+.post-category{background:#fff0df;color:#a6530d}
+.read-more{background:linear-gradient(135deg,#12345a,#1b5b72);box-shadow:0 4px 9px #12345a2c}
+.text-button{color:#b65d0c}
+.bottom-nav{background:rgba(255,255,255,.97);border-top:1px solid var(--agb-border);box-shadow:0 -5px 18px #12345a0b;backdrop-filter:blur(14px)}
+.bottom-nav button.active{color:#c76b14}
+footer{background:linear-gradient(110deg,#102b50,#174b65);border-top:4px solid transparent;border-image:linear-gradient(90deg,var(--agb-saffron),#fff,var(--agb-green)) 1}
+.dark{--agb-bg:#0d1725;--agb-card:#17263a;--agb-text:#edf4fb;--agb-muted:#a9b9c9;--agb-border:#2a3b50;background:var(--agb-bg);color:var(--agb-text);color-scheme:dark}
+.dark .topbar,.dark .bottom-nav{background:rgba(18,34,53,.97);border-color:#2a3b50}
+.dark .brand strong,.dark .section-heading h2,.dark .category-card b{color:#f3f7fc}
+.dark .brand span,.dark .category-card small{color:#b3c1d0}
+.dark .category-card{background:linear-gradient(150deg,#1c3048,#142338);border-color:#2c425b;box-shadow:7px 8px 16px #0003,-3px -3px 8px #ffffff08}
+.dark .category-card .category-icon{border-color:#344b64;box-shadow:6px 7px 12px #0005,-3px -3px 8px #ffffff08}
+.dark .post-card,.dark .empty{background:#17263a;color:#edf4fb;border-color:#2a3b50}
+.dark .post-card p,.dark .muted{color:#b7c5d4}
+.dark .post-category,.dark .language-pill{background:#50371f;color:#ffd3a0;border-color:#76502b}
+.dark .search-box{background:#1b2d43;color:#e8f0f8}
+.dark .search-box input{background:transparent;color:#eef4fb}
+.dark .top-actions select,.dark .icon-button{background:#1b2d43;color:#eef4fb;border-color:#354b63}
+.dark .modal{background:#17263a;color:#edf4fb}
+.dark .modal p{color:#bdcad7}
+.dark .close{background:#2b4058;color:#fff}
+.dark .notice{background:#49351e;color:#ffdda9;border-color:#76552d}
+@media(max-width:760px){.category-card{min-height:142px}}
