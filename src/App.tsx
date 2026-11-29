@@ -34,11 +34,12 @@ export default function App() {
   const [search,setSearch] = useState('')
   const [posts,setPosts] = useState<Post[]>([])
   const [loading,setLoading] = useState(true)
-  const [dark,setDark] = useState(false)
+  const [dark,setDark] = useState(() => localStorage.getItem('agb-theme') === 'dark')
   const [selected,setSelected] = useState<Post|null>(null)
   const [notice,setNotice] = useState('')
 
   useEffect(() => { localStorage.setItem('agb-language',language) },[language])
+  useEffect(() => { localStorage.setItem('agb-theme',dark?'dark':'light') },[dark])
 
   useEffect(() => {
     if (!supabase) { setLoading(false); return }
