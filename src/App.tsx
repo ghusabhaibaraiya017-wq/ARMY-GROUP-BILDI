@@ -116,6 +116,7 @@ export default function App() {
   const activeLanguage = languages.find(x=>x[0]===language)?.[1] || 'ગુજરાતી'
   const activeCategory = categories.find(x=>x.slug===category)
   const categoryLabel = (slug?:string|null) => { const index=categories.findIndex(x=>x.slug===slug); return index>=0?categoryTr(language,index):'માહિતી' }
+  const locale=({gu:'gu-IN',hi:'hi-IN',bn:'bn-BD',mr:'mr-IN',ta:'ta-IN',te:'te-IN',kn:'kn-IN',ml:'ml-IN',pa:'pa-IN',ur:'ur-PK',or:'or-IN',as:'as-IN',kok:'kok-IN',mai:'mai-IN',mni:'mni-IN',ne:'ne-NP',ks:'ks-IN',sat:'sat-IN',sd:'sd-IN',brx:'brx-IN',doi:'doi-IN'} as Record<string,string>)[language]||'en-IN'
   const mediaUrl = (item:Media) => supabase?.storage.from('agb-media').getPublicUrl(item.object_path).data.publicUrl || ''
 
   const chooseLanguage = (code:string) => {
@@ -193,7 +194,7 @@ export default function App() {
             <span className="post-category">{categoryLabel(post.categories?.slug)}</span>
             <h3>{post.translatedTitle || post.original_title}</h3>
             <p>{post.translatedDescription || post.original_description}</p>
-            <div className="post-card-footer"><small>{post.published_at?new Date(post.published_at).toLocaleDateString('gu-IN'):''}</small><button className="read-more" onClick={()=>setSelected(post)}>{tr(language,'readMore')} ↗</button></div>
+            <div className="post-card-footer"><small>{post.published_at?new Date(post.published_at).toLocaleDateString(locale):''}</small><button className="read-more" onClick={()=>setSelected(post)}>{tr(language,'readMore')} ↗</button></div>
             {pdfs.length>0&&<div className="pdf-links">{pdfs.map(pdf=><a key={pdf.object_path} href={mediaUrl(pdf)} target="_blank" rel="noreferrer">📄 {pdf.file_name} જુઓ</a>)}</div>}
           </div>
         </article>
@@ -210,8 +211,8 @@ export default function App() {
       <p className="detail-description">{selected.translatedDescription || selected.original_description}</p>
       {selected.media?.filter(m=>m.is_public).map(item=>item.media_type==='image'
         ? <img className="detail-image" key={item.object_path} src={mediaUrl(item)} alt={item.alt_text || item.file_name}/>
-        : <a className="detail-file" key={item.object_path} href={mediaUrl(item)} target="_blank" rel="noreferrer">📄 {item.file_name} ખોલો / ડાઉનલોડ કરો</a>)}
-      <small>પ્રકાશિત તારીખ: {selected.published_at?new Date(selected.published_at).toLocaleDateString('gu-IN'):'—'}</small>
+        : <a className="detail-file" key={item.object_path} href={mediaUrl(item)} target="_blank" rel="noreferrer">📄 {item.file_name} {tr(language,'open')}</a>)}
+      <small>{tr(language,'published')}: {selected.published_at?new Date(selected.published_at).toLocaleDateString('gu-IN'):'—'}</small>
     </article></div>}
 
     <nav className="bottom-nav"><button onClick={()=>setShowExtra(true)} aria-label="વધુ સુવિધાઓ" className="extra-menu-button">☰<span>{tr(language,'more')}</span></button><button className={!category?'active':''} onClick={()=>setCategory('')}>⌂<span>{tr(language,'home')}</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>{tr(language,'jobs')}</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>{tr(language,'schemes')}</span></button><button onClick={()=>setNotice(language==='gu'?'બુકમાર્ક માટે લોગિન સુવિધા આગળના તબક્કામાં ઉમેરાશે.':'Login will be added later to use bookmarks.')}>♡<span>{tr(language,'save')}</span></button></nav>
