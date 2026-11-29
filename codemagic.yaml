@@ -6,8 +6,6 @@ workflows:
     environment:
       java: 17
       node: 20
-      groups:
-        - supabase_config
     scripts:
       - name: Install dependencies
         script: npm install
