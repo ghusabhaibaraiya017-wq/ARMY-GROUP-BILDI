@@ -137,3 +137,47 @@ footer div span{color:#c5d3e1;font-size:12px}
 @keyframes logoReveal{to{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes textReveal{to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.fighter-jet,.jet-trail,.splash-jet img,.splash-jet strong,.splash-jet span,.splash-tagline{animation:none;opacity:1;transform:none}.fighter-jet,.jet-trail{display:none}}
+
+
+/* Final accessible Navy + White theme selected by the project owner */
+:root{
+  --agb-navy:#142b4a;
+  --agb-saffron:#ff9933;
+  --agb-green:#138808;
+  --agb-bg:#ffffff;
+  --agb-card:#ffffff;
+  --agb-text:#1b2c40;
+  --agb-muted:#68788a;
+  --agb-border:#e5eaf0;
+  color-scheme:light;
+}
+body,.app{background:#fff!important;color:#1b2c40}
+.topbar{background:#142b4a!important;border-bottom:1px solid #263e5c!important;color:#fff}
+.brand strong,.dark .brand strong{color:#fff!important}
+.brand span{color:#d4dfeb!important}
+.top-actions select,.icon-button{background:#fff;color:#142b4a;border-color:#d7e0ea}
+.about-shortcut{background:#fff;color:#142b4a;border-color:#fff}
+.section-heading h2{color:#142b4a}
+.category-card{background:linear-gradient(145deg,#fff 0%,#f2f5f8 100%)!important;border:1px solid #e3e8ee!important;color:#1b2c40;box-shadow:0 5px 14px #142b4a12,-2px -2px 7px #fff}
+.category-card b{color:#142b4a!important}
+.category-card small{color:#748295}
+.post-card,.empty{background:#fff;border-color:#e3e8ee;color:#1b2c40}
+.read-more,.text-button,.bottom-nav button.active{background:#142b4a;color:#fff}
+.text-button{background:transparent;color:#142b4a}
+.bottom-nav{background:#fff;border-top:1px solid #e3e8ee}
+.hero,.category-detail-banner,footer{background:linear-gradient(115deg,#142b4a,#203e60)}
+.hero:before,.category-card:after{background:linear-gradient(90deg,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66%)}
+.flag-line i:nth-child(1){background:#ff9933}.flag-line i:nth-child(2){background:#fff}.flag-line i:nth-child(3){background:#138808}
+.dark{--agb-bg:#111a27;--agb-card:#1b293a;--agb-text:#edf2f7;--agb-muted:#b1bdca;--agb-border:#304156;background:#111a27!important;color:#edf2f7!important}
+.dark body,.dark.app{background:#111a27!important;color:#edf2f7!important}
+.dark .topbar,.dark .bottom-nav{background:#142238!important;border-color:#304156!important}
+.dark .brand strong,.dark .section-heading h2,.dark .category-card b{color:#f4f7fb!important}
+.dark .brand span,.dark .category-card small{color:#b8c5d3!important}
+.dark .category-card,.dark .post-card,.dark .empty{background:linear-gradient(145deg,#1b2b40,#172437)!important;border-color:#304156!important;color:#edf2f7!important}
+.dark .category-card .category-icon{border-color:#3b5068}
+.dark .post-card p,.dark .muted{color:#bdc8d4}
+.dark .bottom-nav button{color:#b8c5d3}
+.dark .bottom-nav button.active{color:#ffb45e}
+.dark .top-actions select,.dark .icon-button{background:#20334b;color:#fff;border-color:#40556d}
+.dark .about-shortcut{background:#20334b;color:#ffca8d;border-color:#40556d}
+.dark .text-button{color:#ffbd75}
