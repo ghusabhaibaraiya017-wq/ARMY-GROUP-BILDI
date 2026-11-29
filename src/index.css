@@ -181,3 +181,8 @@ body,.app{background:#fff!important;color:#1b2c40}
 .dark .top-actions select,.dark .icon-button{background:#20334b;color:#fff;border-color:#40556d}
 .dark .about-shortcut{background:#20334b;color:#ffca8d;border-color:#40556d}
 .dark .text-button{color:#ffbd75}
+
+/* Extra menu button */
+.bottom-nav .extra-menu-button{color:#12345a;font-size:20px;font-weight:900}
+.bottom-nav .extra-menu-button span{font-size:10px}
+.dark .bottom-nav .extra-menu-button{color:#f2b36d}
