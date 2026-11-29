@@ -30,7 +30,7 @@ type Post = {
 }
 
 export default function App() {
-  const [language,setLanguage] = useState(localStorage.getItem('agb-language') || 'gu')
+  const [language,setLanguage] = useState(localStorage.getItem('agb-language-confirmed') === 'yes' ? (localStorage.getItem('agb-language') || 'gu') : '')
   const [category,setCategory] = useState('')
   const [search,setSearch] = useState('')
   const [posts,setPosts] = useState<Post[]>([])
@@ -40,12 +40,12 @@ export default function App() {
   const [dark,setDark] = useState(() => localStorage.getItem('agb-theme') === 'dark')
   const [selected,setSelected] = useState<Post|null>(null)
   const [notice,setNotice] = useState('')
-  const [showSplash,setShowSplash] = useState(true)
+  const [showSplash,setShowSplash] = useState(localStorage.getItem('agb-language-confirmed') === 'yes')
   const [showExtra,setShowExtra] = useState(false)
 
-  useEffect(() => { const timer = window.setTimeout(() => setShowSplash(false),3000); return () => window.clearTimeout(timer) },[])
+  useEffect(() => { if (!language) { setShowSplash(false); return } setShowSplash(true); const timer = window.setTimeout(() => setShowSplash(false),3000); return () => window.clearTimeout(timer) },[language])
 
-  useEffect(() => { localStorage.setItem('agb-language',language) },[language])
+  useEffect(() => { if (language) localStorage.setItem('agb-language',language) },[language])
   useEffect(() => { localStorage.setItem('agb-theme',dark?'dark':'light') },[dark])
 
   useEffect(() => {
@@ -114,6 +114,25 @@ export default function App() {
   const activeLanguage = languages.find(x=>x[0]===language)?.[1] || 'ગુજરાતી'
   const activeCategory = categories.find(x=>x.slug===category)
   const mediaUrl = (item:Media) => supabase?.storage.from('agb-media').getPublicUrl(item.object_path).data.publicUrl || ''
+
+  const chooseLanguage = (code:string) => {
+    localStorage.setItem('agb-language',code)
+    localStorage.setItem('agb-language-confirmed','yes')
+    setLanguage(code)
+  }
+
+  if (!language) return <main className={dark?'app dark language-gate':'app language-gate'}>
+    <div className="language-welcome">
+      <img src="/agb-logo.svg" alt="ARMY GROUP BILDI"/>
+      <p className="language-kicker">ARMY GROUP BILDI</p>
+      <h1>તમારી ભાષા પસંદ કરો</h1>
+      <p className="language-subtitle">Choose your language • अपनी भाषा चुनें</p>
+      <div className="language-choice-grid">
+        {languages.map(([code,name])=><button key={code} onClick={()=>chooseLanguage(code)}>{name}<span>{code.toUpperCase()}</span></button>)}
+      </div>
+      <small>ભાષા પસંદ કર્યા પછી જ App શરૂ થશે. તમે પછી પણ ભાષા બદલી શકશો.</small>
+    </div>
+  </main>
 
   return <main className={dark?'app dark':'app'}>
     {showSplash&&<div className="splash-screen splash-jet"><div className="splash-tricolor"><i/><i/><i/></div><div className="jet-trail"/><div className="fighter-jet" aria-hidden="true">✈</div><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span><small className="splash-tagline">સેવા • સમર્પણ • એકતા</small></div>}
