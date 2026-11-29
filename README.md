@@ -19,3 +19,5 @@ GitHub Actions Pages deployment is configured in `.github/workflows/deploy.yml`.
 
 ## Languages
 The language selector includes the 21 requested Indian languages. Translations are read from `post_translations` in the next implementation phase; currently the feed displays Gujarati source content.
+
+<!-- Deployment workflow re-triggered after enabling GitHub Pages with GitHub Actions. -->
