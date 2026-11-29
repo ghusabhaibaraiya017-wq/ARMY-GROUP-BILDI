@@ -1,0 +1,30 @@
+workflows:
+  android-apk:
+    name: ARMY GROUP BILDI Android APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      java: 17
+      node: 20
+      groups:
+        - supabase_config
+    scripts:
+      - name: Install dependencies
+        script: npm install
+      - name: Build web app
+        script: npm run build
+      - name: Generate Android project
+        script: npx cap add android
+      - name: Sync web app into Android
+        script: npx cap sync android
+      - name: Build debug APK
+        script: cd android && chmod +x gradlew && ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/apk/debug/*.apk
+    publishing:
+      email:
+        recipients:
+          - ghusabhaibaraiya017@gmail.com
+        notify:
+          success: true
+          failure: true
