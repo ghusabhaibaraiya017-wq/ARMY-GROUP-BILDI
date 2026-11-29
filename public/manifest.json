@@ -1,0 +1,16 @@
+{
+  "name": "ARMY GROUP BILDI",
+  "short_name": "AGB",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#102b50",
+  "theme_color": "#102b50",
+  "icons": [
+    {
+      "src": "/agb-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
