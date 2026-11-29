@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
+import ExtraMenu from './ExtraMenu'
 
 const languages = [
   ['gu','ગુજરાતી'],['hi','हिन्दी'],['bn','বাংলা'],['mr','मराठी'],['ta','தமிழ்'],['te','తెలుగు'],
@@ -38,6 +39,7 @@ export default function App() {
   const [selected,setSelected] = useState<Post|null>(null)
   const [notice,setNotice] = useState('')
   const [showSplash,setShowSplash] = useState(true)
+  const [showExtra,setShowExtra] = useState(false)
 
   useEffect(() => { const timer = window.setTimeout(() => setShowSplash(false),3000); return () => window.clearTimeout(timer) },[])
 
@@ -153,6 +155,7 @@ export default function App() {
       <small>પ્રકાશિત તારીખ: {selected.published_at?new Date(selected.published_at).toLocaleDateString('gu-IN'):'—'}</small>
     </article></div>}
 
-    <nav className="bottom-nav"><button className={!category?'active':''} onClick={()=>setCategory('')}>⌂<span>હોમ</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>નોકરી</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>યોજનાઓ</span></button><button onClick={()=>setNotice('બુકમાર્ક માટે લોગિન સુવિધા આગળના તબક્કામાં ઉમેરાશે.')}>♡<span>સેવ</span></button></nav>
+    <nav className="bottom-nav"><button onClick={()=>setShowExtra(true)} aria-label="વધુ સુવિધાઓ" className="extra-menu-button">☰<span>વધુ</span></button><button className={!category?'active':''} onClick={()=>setCategory('')}>⌂<span>હોમ</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>નોકરી</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>યોજનાઓ</span></button><button onClick={()=>setNotice('બુકમાર્ક માટે લોગિન સુવિધા આગળના તબક્કામાં ઉમેરાશે.')}>♡<span>સેવ</span></button></nav>
+    {showExtra&&<ExtraMenu onClose={()=>setShowExtra(false)}/>}
   </main>
 }
