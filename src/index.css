@@ -98,3 +98,21 @@ footer{background:linear-gradient(110deg,#102b50,#174b65);border-top:4px solid t
 .dark .close{background:#2b4058;color:#fff}
 .dark .notice{background:#49351e;color:#ffdda9;border-color:#76552d}
 @media(max-width:760px){.category-card{min-height:142px}}
+
+/* ARMY GROUP BILDI logo placements */
+.brand-logo{width:52px;height:52px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 5px #102b5030)}
+.topbar{gap:12px}.about-shortcut{align-self:center;text-decoration:none;color:var(--agb-navy);font-size:12px;font-weight:800;padding:9px 12px;border-radius:12px;background:#fff1df;border:1px solid #f4d5b1}
+.dark .about-shortcut{background:#243a52;color:#ffbf75;border-color:#42566d}
+.splash-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 38%,#244d78,#102b50 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;animation:splashFade .35s ease}
+.splash-screen img{width:min(58vw,220px);height:min(58vw,220px);object-fit:contain;filter:drop-shadow(0 12px 20px #0006)}
+.splash-screen strong{font-size:clamp(19px,5vw,27px);letter-spacing:.09em;text-align:center}
+.splash-screen span{font-size:12px;color:#dce8f4;text-align:center;padding:0 20px}
+@keyframes splashFade{from{opacity:0}to{opacity:1}}
+.about-section{max-width:1180px;margin:44px auto 0;padding:28px max(5vw,20px);display:flex;align-items:center;gap:24px;border:1px solid var(--agb-border);border-radius:22px;background:linear-gradient(115deg,#fff,#f2f7fc);box-shadow:0 8px 22px #102b5012}
+.about-section img{width:116px;height:116px;object-fit:contain;flex:none}
+.about-section h2{margin:0 0 8px;font-size:22px;color:var(--agb-navy)}
+.about-section p:last-child{margin:0;color:#63758a;font-size:13px;line-height:1.8}
+footer .footer-logo{width:64px;height:64px;object-fit:contain}
+footer div{display:flex;flex-direction:column;gap:5px}
+footer div span{color:#c5d3e1;font-size:12px}
+@media(max-width:760px){.brand-logo{width:43px;height:43px}.about-shortcut{font-size:10px;padding:8px}.about-section{margin:28px 16px 0;padding:20px;gap:14px}.about-section img{width:82px;height:82px}.about-section h2{font-size:17px}.about-section p:last-child{font-size:12px}}
