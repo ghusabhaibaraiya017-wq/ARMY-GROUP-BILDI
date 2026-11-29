@@ -39,7 +39,7 @@ export default function App() {
   const [notice,setNotice] = useState('')
   const [showSplash,setShowSplash] = useState(true)
 
-  useEffect(() => { const timer = window.setTimeout(() => setShowSplash(false),1600); return () => window.clearTimeout(timer) },[])
+  useEffect(() => { const timer = window.setTimeout(() => setShowSplash(false),3000); return () => window.clearTimeout(timer) },[])
 
   useEffect(() => { localStorage.setItem('agb-language',language) },[language])
   useEffect(() => { localStorage.setItem('agb-theme',dark?'dark':'light') },[dark])
@@ -87,7 +87,7 @@ export default function App() {
   const mediaUrl = (item:Media) => supabase?.storage.from('agb-media').getPublicUrl(item.object_path).data.publicUrl || ''
 
   return <main className={dark?'app dark':'app'}>
-    {showSplash&&<div className="splash-screen"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span></div>}
+    {showSplash&&<div className="splash-screen splash-jet"><div className="splash-tricolor"><i/><i/><i/></div><div className="jet-trail"/><div className="fighter-jet" aria-hidden="true">✈</div><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span><small className="splash-tagline">સેવા • સમર્પણ • એકતા</small></div>}
     <header className="topbar">
       <img className="brand-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/>
       <div className="brand"><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span></div>
