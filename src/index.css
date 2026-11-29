@@ -186,3 +186,12 @@ body,.app{background:#fff!important;color:#1b2c40}
 .bottom-nav .extra-menu-button{color:#12345a;font-size:20px;font-weight:900}
 .bottom-nav .extra-menu-button span{font-size:10px}
 .dark .bottom-nav .extra-menu-button{color:#f2b36d}
+
+.home-banner{position:relative;width:100%;aspect-ratio:16/9;max-height:430px;margin:26px 0 24px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 28px #06172b35;z-index:1}
+.banner-slide{position:absolute;inset:0;display:block;opacity:0;transition:opacity .45s ease}
+.banner-slide.active{opacity:1;z-index:1}
+.banner-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.banner-dots{position:absolute;z-index:3;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px}
+.banner-dots button{width:8px;height:8px;border:1px solid #fff;border-radius:50%;padding:0;background:#ffffff80;box-shadow:0 1px 5px #0006}
+.banner-dots button.active{width:22px;border-radius:8px;background:#fff}
+@media(max-width:760px){.home-banner{margin:18px 0 22px;border-radius:12px;max-height:none}}
