@@ -28,12 +28,11 @@ export default function ExtraMenu({onClose}:Props){
  const [posts,setPosts]=useState<any[]>([])
  const [loading,setLoading]=useState(false)
  const [selected,setSelected]=useState('')
- const [fileName,setFileName]=useState('')
  const age=useMemo(()=>{if(!birth)return null;const d=new Date(birth+'T00:00:00');if(Number.isNaN(d.getTime()))return null;const now=new Date();let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}return {y,m,day}},[birth])
  const loadSection=async(slug:string)=>{setSelected(slug);setPage('content');setLoading(true);if(supabase){const {data}=await supabase.from('posts').select('id,original_title,original_description,published_at,categories(name,slug),media(file_name,object_path,media_type,is_public)').eq('status','published').not('published_at','is',null).lte('published_at',new Date().toISOString()).order('published_at',{ascending:false}).limit(100);setPosts((data||[]).filter((p:any)=>p.categories?.slug===slug))}setLoading(false)}
  const setField=(k:string,v:string)=>setForm(p=>({...p,[k]:v}))
  const downloadPdf=()=>{window.print()}
- const uploadPhoto=(f?:File)=>{if(!f)return;setFileName(f.name);const reader=new FileReader();reader.onload=()=>setPhoto(String(reader.result||''));reader.readAsDataURL(f)}
+ const uploadPhoto=(f?:File)=>{if(!f)return;const reader=new FileReader();reader.onload=()=>setPhoto(String(reader.result||''));reader.readAsDataURL(f)}
  const startTool=(tool:string)=>{setPage(tool);setForm({});setPhoto('');setAnswers({});setResult(false)}
  return <div className="extra-overlay"><section className="extra-panel">
   <header className="extra-head"><button onClick={()=>page==='menu'?onClose():setPage('menu')}>←</button><h2>{page==='menu'?'વધુ સુવિધાઓ':page==='biodata'?'Make Biodata':page==='resume'?'Make Resume':page==='age'?'Age Calculator':page==='gk'?'GK TEST':page==='content'?sections.find(s=>s.slug===selected)?.label:'PDF Preview'}</h2><button onClick={onClose}>✕</button></header>
