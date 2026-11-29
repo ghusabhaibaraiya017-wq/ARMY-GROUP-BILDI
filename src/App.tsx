@@ -37,6 +37,9 @@ export default function App() {
   const [dark,setDark] = useState(() => localStorage.getItem('agb-theme') === 'dark')
   const [selected,setSelected] = useState<Post|null>(null)
   const [notice,setNotice] = useState('')
+  const [showSplash,setShowSplash] = useState(true)
+
+  useEffect(() => { const timer = window.setTimeout(() => setShowSplash(false),1600); return () => window.clearTimeout(timer) },[])
 
   useEffect(() => { localStorage.setItem('agb-language',language) },[language])
   useEffect(() => { localStorage.setItem('agb-theme',dark?'dark':'light') },[dark])
@@ -84,10 +87,11 @@ export default function App() {
   const mediaUrl = (item:Media) => supabase?.storage.from('agb-media').getPublicUrl(item.object_path).data.publicUrl || ''
 
   return <main className={dark?'app dark':'app'}>
+    {showSplash&&<div className="splash-screen"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span></div>}
     <header className="topbar">
-      <div className="brand-mark">🇮🇳</div>
+      <img className="brand-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/>
       <div className="brand"><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span></div>
-      <div className="top-actions">
+      <div className="top-actions"><a className="about-shortcut" href="#about">અમારા વિશે</a>
         <select aria-label="ભાષા પસંદ કરો" value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(([code,name])=><option key={code} value={code}>{name}</option>)}</select>
         <button className="icon-button" onClick={()=>setDark(!dark)} aria-label="થીમ બદલો">{dark?'☀️':'🌙'}</button>
       </div>
@@ -135,7 +139,8 @@ export default function App() {
       } )}</div>
     </section>
 
-    <footer><b>🇮🇳 ARMY GROUP BILDI</b><span>સાચી માહિતી • દરેક નાગરિક માટે</span><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer>
+    <section className="about-section" id="about"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><p className="eyebrow">અમારા વિશે</p><h2>ARMY GROUP BILDI</h2><p>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ. યુવાનો, વિદ્યાર્થીઓ, ખેડૂતો અને નોકરી શોધનારાઓ સુધી ઉપયોગી માહિતી પહોંચાડવાનો અમારો પ્રયાસ.</p></div></section>
+    <footer><img className="footer-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><b>ARMY GROUP BILDI</b><span>સાચી માહિતી • દરેક નાગરિક માટે</span></div><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer>
 
     {selected&&<div className="modal-backdrop" role="presentation" onClick={()=>setSelected(null)}><article className="modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
       <button className="close" onClick={()=>setSelected(null)}>✕</button>
