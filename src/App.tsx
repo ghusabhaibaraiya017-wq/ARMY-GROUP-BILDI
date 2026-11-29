@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
 import ExtraMenu from './ExtraMenu'
 import { tr } from './i18n'
+import { categoryTr } from './ui-i18n'
 
 const languages = [
   ['gu','ગુજરાતી'],['hi','हिन्दी'],['bn','বাংলা'],['mr','मराठी'],['ta','தமிழ்'],['te','తెలుగు'],
@@ -114,6 +115,7 @@ export default function App() {
   ),[posts,category,search])
   const activeLanguage = languages.find(x=>x[0]===language)?.[1] || 'ગુજરાતી'
   const activeCategory = categories.find(x=>x.slug===category)
+  const categoryLabel = (slug?:string|null) => { const index=categories.findIndex(x=>x.slug===slug); return index>=0?categoryTr(language,index):'માહિતી' }
   const mediaUrl = (item:Media) => supabase?.storage.from('agb-media').getPublicUrl(item.object_path).data.publicUrl || ''
 
   const chooseLanguage = (code:string) => {
@@ -166,18 +168,18 @@ export default function App() {
       </section>
       <section className="section">
         <div className="section-heading"><div><p className="eyebrow">{tr(language,'forYou')}</p><h2>{tr(language,'mainSections')}</h2></div><span className="language-pill">{activeLanguage}</span></div>
-        <div className="category-grid">{categories.map(item=><button key={item.slug} onClick={()=>setCategory(item.slug)} className={'category-card category-'+item.color}>
-          <span className="category-icon">{item.icon}</span><b>{item.label}</b><small>માહિતી જુઓ ↗</small>
+        <div className="category-grid">{categories.map((item,index)=><button key={item.slug} onClick={()=>setCategory(item.slug)} className={'category-card category-'+item.color}>
+          <span className="category-icon">{item.icon}</span><b>{categoryTr(language,index)}</b><small>{language==='gu'?'માહિતી જુઓ ↗':'View information ↗'}</small>
         </button>)}</div>
       </section>
     </>}
 
     <section className="section feed-section">
       <div className="section-heading">
-        <div><p className="eyebrow">{category?tr(language,'sectionInfo'):tr(language,'latest')}</p><h2>{category?(activeCategory?.label || tr(language,'sectionInfo'))+' — '+tr(language,'sectionPosts'):tr(language,'recent')}</h2></div>
+        <div><p className="eyebrow">{category?tr(language,'sectionInfo'):tr(language,'latest')}</p><h2>{category?(activeCategory?categoryTr(language,categories.findIndex(x=>x.slug===activeCategory.slug)):tr(language,'sectionInfo'))+' — '+tr(language,'sectionPosts'):tr(language,'recent')}</h2></div>
         {category&&<button className="text-button" onClick={()=>{setCategory('');setSearch('')}}>{'← '+tr(language,'back')}</button>}
       </div>
-      {category&&<div className="category-detail-banner"><span className="detail-icon">{activeCategory?.icon}</span><div><b>{activeCategory?.label}</b><p>{tr(language,'noContent')}</p></div></div>}
+      {category&&<div className="category-detail-banner"><span className="detail-icon">{activeCategory?.icon}</span><div><b>{activeCategory?categoryTr(language,categories.findIndex(x=>x.slug===activeCategory.slug)):''}</b><p>{tr(language,'noContent')}</p></div></div>}
       {notice&&<div className="notice">{notice}</div>}
       {loading&&<p className="muted">{tr(language,'loading')}</p>}
       {!loading&&supabase&&visible.length===0&&<div className="empty"><span>📭</span><b>{tr(language,'empty')}</b><p>{tr(language,'emptyHint')}</p></div>}
@@ -188,7 +190,7 @@ export default function App() {
         return <article className="post-card" key={post.id}>
           {image&&<img className="post-image" src={mediaUrl(image)} alt={image.alt_text || post.original_title} loading="lazy"/>}
           <div className="post-card-content">
-            <span className="post-category">{post.categories?.name || 'માહિતી'}</span>
+            <span className="post-category">{categoryLabel(post.categories?.slug)}</span>
             <h3>{post.translatedTitle || post.original_title}</h3>
             <p>{post.translatedDescription || post.original_description}</p>
             <div className="post-card-footer"><small>{post.published_at?new Date(post.published_at).toLocaleDateString('gu-IN'):''}</small><button className="read-more" onClick={()=>setSelected(post)}>{tr(language,'readMore')} ↗</button></div>
@@ -203,7 +205,7 @@ export default function App() {
 
     {selected&&<div className="modal-backdrop" role="presentation" onClick={()=>setSelected(null)}><article className="modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
       <button className="close" onClick={()=>setSelected(null)}>✕</button>
-      <span className="post-category">{selected.categories?.name || 'માહિતી'}</span>
+      <span className="post-category">{categoryLabel(selected.categories?.slug)}</span>
       <h2>{selected.translatedTitle || selected.original_title}</h2>
       <p className="detail-description">{selected.translatedDescription || selected.original_description}</p>
       {selected.media?.filter(m=>m.is_public).map(item=>item.media_type==='image'
