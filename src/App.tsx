@@ -16,6 +16,7 @@ type Post = { id:string; slug:string; original_title:string; original_descriptio
 export default function App() {
   const [language,setLanguage] = useState(localStorage.getItem('agb-language') || 'gu')
   const [category,setCategory] = useState('')
+  const [categoryPage,setCategoryPage] = useState('')
   const [search,setSearch] = useState('')
   const [posts,setPosts] = useState<Post[]>([])
   const [loading,setLoading] = useState(false)
@@ -58,6 +59,7 @@ export default function App() {
     ((p.translatedTitle || p.original_title).toLowerCase().includes(search.toLowerCase()) || (p.translatedDescription || p.original_description).toLowerCase().includes(search.toLowerCase()))
   ),[posts,category,search])
   const activeLanguage = languages.find(x=>x[0]===language)?.[1] || 'ગુજરાતી'
+  const activeCategory = fallbackCategories.find(x=>x[0]===categoryPage)
   return <main className={dark?'app dark':'app'}>
     <header className="topbar">
       <div className="brand-mark">🇮🇳</div>
@@ -67,7 +69,7 @@ export default function App() {
         <button className="icon-button" onClick={()=>setDark(!dark)} aria-label="થીમ બદલો">{dark?'☀️':'🌙'}</button>
       </div>
     </header>
-    <section className="hero">
+    {!categoryPage && <section className="hero">
       <div className="flag-line"><i/><i/><i/></div>
       <p className="eyebrow">ભારત માટે વિશ્વસનીય માહિતી</p>
       <h1>માહિતી દરેક માટે.<br/><em>દરેક ભાષામાં.</em></h1>
@@ -79,12 +81,12 @@ export default function App() {
       <div className="category-grid">{fallbackCategories.map(([slug,label,icon])=><button key={slug} onClick={()=>setCategory(category===slug?'':slug)} className={category===slug?'category-card chosen':'category-card'}><span>{icon}</span><b>{label}</b><small>માહિતી જુઓ ↗</small></button>)}</div>
     </section>
     <section className="section feed-section">
-      <div className="section-heading"><div><p className="eyebrow">નવીનતમ અપડેટ</p><h2>{category?'પસંદ કરેલો વિભાગ':'તાજેતરની માહિતી'}</h2></div>{category&&<button className="text-button" onClick={()=>setCategory('')}>બધું જુઓ</button>}</div>
+      <div className="section-heading"><div><p className="eyebrow">{categoryPage?'વિભાગની માહિતી':'નવીનતમ અપડેટ'}</p><h2>{categoryPage?(activeCategory?.[1] || 'વિભાગ')+' — માહિતી':category?'પસંદ કરેલો વિભાગ':'તાજેતરની માહિતી'}</h2></div>{categoryPage?<button className="text-button" onClick={()=>{setCategoryPage('');setCategory('')}}>← હોમ પર પાછા</button>:category&&<button className="text-button" onClick={()=>setCategory('')}>બધું જુઓ</button>}</div>
       {!supabase && <div className="notice">Supabase કનેક્શન સેટ કરવાનું બાકી છે. <code>.env</code> માં Project URL અને Publishable Key ઉમેર્યા પછી લાઇવ માહિતી દેખાશે.</div>}
       {notice&&<div className="notice">{notice}</div>}
       {loading&&<p className="muted">માહિતી લોડ થઈ રહી છે...</p>}
       {!loading&&supabase&&visible.length===0&&<div className="empty"><span>📭</span><b>હજુ પ્રકાશિત માહિતી ઉપલબ્ધ નથી</b><p>નવી માહિતી પ્રકાશિત થતાં અહીં દેખાશે.</p></div>}
-      <div className="post-grid">{visible.map(post=><button className="post-card" key={post.id} onClick={()=>setSelected(post)}><span className="post-category">{post.categories?.name || 'માહિતી'}</span><h3>{post.translatedTitle || post.original_title}</h3><p>{post.translatedDescription || post.original_description}</p><small>{post.published_at?new Date(post.published_at).toLocaleDateString('gu-IN'):''} · સંપૂર્ણ માહિતી વાંચો ↗</small></button>)}</div>
+      {categoryPage&&<div className="category-detail-banner"><span className="detail-icon">{activeCategory?.[2]}</span><div><b>{activeCategory?.[1]}</b><p>આ વિભાગને લગતી નવી માહિતી, યોજનાઓ અને ઉપયોગી અપડેટ્સ અહીં મળશે.</p></div></div>}\n      <div className="post-grid">{visible.map(post=><button className="post-card" key={post.id} onClick={()=>setSelected(post)}><span className="post-category">{post.categories?.name || 'માહિતી'}</span><h3>{post.translatedTitle || post.original_title}</h3><p>{post.translatedDescription || post.original_description}</p><small>{post.published_at?new Date(post.published_at).toLocaleDateString('gu-IN'):''} · સંપૂર્ણ માહિતી વાંચો ↗</small></button>)}</div>
     </section>
     <footer><b>🇮🇳 ARMY GROUP BILDI</b><span>સાચી માહિતી • દરેક નાગરિક માટે</span><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer>
     {selected&&<div className="modal-backdrop" role="presentation" onClick={()=>setSelected(null)}><article className="modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setSelected(null)}>✕</button><span className="post-category">{selected.categories?.name}</span><h2>{selected.translatedTitle || selected.original_title}</h2><p>{selected.translatedDescription || selected.original_description}</p><small>મૂળ માહિતી હાલમાં ગુજરાતી ભાષામાં ઉપલબ્ધ છે.</small></article></div>}
