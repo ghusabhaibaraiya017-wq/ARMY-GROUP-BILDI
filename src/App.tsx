@@ -139,7 +139,7 @@ export default function App() {
     {showSplash&&<div className="splash-screen splash-jet"><div className="splash-tricolor"><i/><i/><i/></div><div className="jet-trail"/><div className="fighter-jet" aria-hidden="true">✈</div><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><strong>ARMY GROUP BILDI</strong><span>{tr(language,'tagline')}</span><small className="splash-tagline">સેવા • સમર્પણ • એકતા</small></div>}
     <header className="topbar">
       <img className="brand-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/>
-      <div className="brand"><strong>ARMY GROUP BILDI</strong><span>માહિતી દરેક માટે, દરેક ભાષામાં, દરરોજ.</span></div>
+      <div className="brand"><strong>ARMY GROUP BILDI</strong><span>{tr(language,'tagline')}</span></div>
       <div className="top-actions"><a className="about-shortcut" href="#about">{tr(language,'about')}</a>
         <select aria-label={tr(language,'language')} value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(([code,name])=><option key={code} value={code}>{name}</option>)}</select>
         <button className="icon-button" onClick={()=>setDark(!dark)} aria-label={tr(language,'theme')}>{dark?'☀️':'🌙'}</button>
@@ -152,7 +152,7 @@ export default function App() {
         <p className="eyebrow">{tr(language,'heroEyebrow')}</p>
         <h1>{tr(language,'heroTitle')}<br/><em>{tr(language,'heroTitle2')}</em></h1>
         <p className="hero-copy">{tr(language,'heroCopy')}</p>
-        {banners.length>0&&<div className="home-banner" aria-label="પ્રમોશનલ બેનર">
+        {banners.length>0&&<div className="home-banner" aria-label={tr(language,'latest')}>
           {banners.map((banner:any,index:number)=>{
             const image=banner.media?.find((m:any)=>m.media_type==='image'&&m.is_public)
             const imageUrl=image?mediaUrl(image):''
@@ -212,7 +212,7 @@ export default function App() {
       <small>પ્રકાશિત તારીખ: {selected.published_at?new Date(selected.published_at).toLocaleDateString('gu-IN'):'—'}</small>
     </article></div>}
 
-    <nav className="bottom-nav"><button onClick={()=>setShowExtra(true)} aria-label="વધુ સુવિધાઓ" className="extra-menu-button">☰<span>{tr(language,'more')}</span></button><button className={!category?'active':''} onClick={()=>setCategory('')}>⌂<span>{tr(language,'home')}</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>{tr(language,'jobs')}</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>{tr(language,'schemes')}</span></button><button onClick={()=>setNotice('બુકમાર્ક માટે લોગિન સુવિધા આગળના તબક્કામાં ઉમેરાશે.')}>♡<span>{tr(language,'save')}</span></button></nav>
+    <nav className="bottom-nav"><button onClick={()=>setShowExtra(true)} aria-label="વધુ સુવિધાઓ" className="extra-menu-button">☰<span>{tr(language,'more')}</span></button><button className={!category?'active':''} onClick={()=>setCategory('')}>⌂<span>{tr(language,'home')}</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>{tr(language,'jobs')}</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>{tr(language,'schemes')}</span></button><button onClick={()=>setNotice(language==='gu'?'બુકમાર્ક માટે લોગિન સુવિધા આગળના તબક્કામાં ઉમેરાશે.':'Login will be added later to use bookmarks.')}>♡<span>{tr(language,'save')}</span></button></nav>
     {showExtra&&<ExtraMenu onClose={()=>setShowExtra(false)} language={language}/>}
   </main>
 }
