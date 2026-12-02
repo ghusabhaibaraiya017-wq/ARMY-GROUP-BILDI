@@ -98,7 +98,7 @@ export default function App() {
 
   useEffect(() => {
     if (!supabase) return
-    supabase.from('reselling_products').select('id,name,description,mrp,price,image_url').eq('is_active',true).order('created_at',{ascending:false}).then(({data})=>setResellingProducts((data||[]) as ResellingProduct[]))
+    supabase.from('reselling_products').select('id,name,description,mrp,price,image_url,scheduled_at').eq('is_active',true).or('scheduled_at.is.null,scheduled_at.lte.'+new Date().toISOString()).order('created_at',{ascending:false}).then(({data})=>setResellingProducts((data||[]) as ResellingProduct[]))
   },[])
 
   useEffect(() => {
