@@ -25,6 +25,7 @@ const categories = [
 ] as const
 
 type Media = {file_name:string;object_path:string;media_type:string;alt_text:string|null;is_public:boolean}
+type ResellingProduct = {id:string;name:string;description:string;mrp:number;price:number;image_url:string}
 type Post = {
   id:string; slug:string; original_title:string; original_description:string;
   translatedTitle?:string; translatedDescription?:string; published_at:string|null;
@@ -44,6 +45,8 @@ export default function App() {
   const [notice,setNotice] = useState('')
   const [showSplash,setShowSplash] = useState(localStorage.getItem('agb-language-confirmed') === 'yes')
   const [showExtra,setShowExtra] = useState(false)
+  const [showReselling,setShowReselling] = useState(false)
+  const [resellingProducts,setResellingProducts] = useState<ResellingProduct[]>([])
 
   useEffect(() => { if (!language) { setShowSplash(false); return } setShowSplash(true); const timer = window.setTimeout(() => setShowSplash(false),3000); return () => window.clearTimeout(timer) },[language])
 
@@ -82,6 +85,11 @@ export default function App() {
     fetchFeed()
     return () => { active = false }
   },[language])
+
+  useEffect(() => {
+    if (!supabase) return
+    supabase.from('reselling_products').select('id,name,description,mrp,price,image_url').eq('is_active',true).order('created_at',{ascending:false}).then(({data})=>setResellingProducts((data||[]) as ResellingProduct[]))
+  },[])
 
   useEffect(() => {
     if (!supabase) { setBanners([]); return }
@@ -175,6 +183,8 @@ export default function App() {
       </section>
     </>}
 
+{showReselling&&<section className="section feed-section"><div className="section-heading"><div><p className="eyebrow">RESELING</p><h2>વેચાણ માટેની વસ્તુઓ</h2></div><button className="text-button" onClick={()=>setShowReselling(false)}>← પાછા જાઓ</button></div>{resellingProducts.length===0?<div className="empty"><span>🛍️</span><b>હાલમાં કોઈ વસ્તુ ઉપલબ્ધ નથી</b><p>નવી વસ્તુઓ Admin દ્વારા ઉમેરવામાં આવશે.</p></div>:<div className="post-grid">{resellingProducts.map(item=><article className="post-card" key={item.id}><img className="post-image" src={item.image_url} alt={item.name} loading="lazy"/><div className="post-card-content"><h3>{item.name}</h3><p>{item.description}</p><div className="post-card-footer"><small><s>MRP ₹{Number(item.mrp).toFixed(2)}</s></small><b>₹{Number(item.price).toFixed(2)}</b></div></div></article>)}</div>}</section>}
+
     <section className="section feed-section">
       <div className="section-heading">
         <div><p className="eyebrow">{category?tr(language,'sectionInfo'):tr(language,'latest')}</p><h2>{category?(activeCategory?categoryTr(language,categories.findIndex(x=>x.slug===activeCategory.slug)):tr(language,'sectionInfo'))+' — '+tr(language,'sectionPosts'):tr(language,'recent')}</h2></div>
@@ -215,7 +225,7 @@ export default function App() {
       <small>{tr(language,'published')}: {selected.published_at?new Date(selected.published_at).toLocaleDateString('gu-IN'):'—'}</small>
     </article></div>}
 
-    <nav className="bottom-nav"><button onClick={()=>setShowExtra(true)} aria-label="વધુ સુવિધાઓ" className="extra-menu-button">☰<span>{tr(language,'more')}</span></button><button className={!category?'active':''} onClick={()=>setCategory('')}>⌂<span>{tr(language,'home')}</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>{tr(language,'jobs')}</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>{tr(language,'schemes')}</span></button><button onClick={()=>setNotice(language==='gu'?'બુકમાર્ક માટે લોગિન સુવિધા આગળના તબક્કામાં ઉમેરાશે.':'Login will be added later to use bookmarks.')}>♡<span>{tr(language,'save')}</span></button></nav>
+    <nav className="bottom-nav"><button onClick={()=>setShowExtra(true)} aria-label="વધુ સુવિધાઓ" className="extra-menu-button">☰<span>{tr(language,'more')}</span></button><button className={!category&&!showReselling?'active':''} onClick={()=>{setCategory('');setShowReselling(false)}}>⌂<span>{tr(language,'home')}</span></button><button className={category==='jobs'?'active':''} onClick={()=>setCategory('jobs')}>▤<span>{tr(language,'jobs')}</span></button><button className={category==='schemes'?'active':''} onClick={()=>setCategory('schemes')}>◈<span>{tr(language,'schemes')}</span></button><button className={showReselling?'active':''} onClick={()=>{setCategory('');setShowReselling(true)}}>🛍️<span>વેચાણ</span></button></nav>
     {showExtra&&<ExtraMenu onClose={()=>setShowExtra(false)} language={language}/>}
   </main>
 }
