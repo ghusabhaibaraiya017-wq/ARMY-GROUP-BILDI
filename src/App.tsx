@@ -218,8 +218,8 @@ export default function App() {
       } )}</div>
     </section>}
 
-    {!showReselling&&<section className="about-section" id="about"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><p className="eyebrow">{tr(language,'about')}</p><h2>ARMY GROUP BILDI</h2><p>{tr(language,'aboutText')}</p></div></section>
-    <footer><img className="footer-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><b>ARMY GROUP BILDI</b><span>{tr(language,'footer')}</span></div><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer>}
+    {!showReselling&&<><section className="about-section" id="about"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><p className="eyebrow">{tr(language,'about')}</p><h2>ARMY GROUP BILDI</h2><p>{tr(language,'aboutText')}</p></div></section>
+    <footer><img className="footer-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><b>ARMY GROUP BILDI</b><span>{tr(language,'footer')}</span></div><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer></>}
 
     {!showReselling&&selected&&<div className="modal-backdrop" role="presentation" onClick={()=>setSelected(null)}><article className="modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
       <button className="close" onClick={()=>setSelected(null)}>✕</button>
