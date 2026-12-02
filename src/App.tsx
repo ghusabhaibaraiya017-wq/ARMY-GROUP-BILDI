@@ -47,6 +47,13 @@ export default function App() {
   const [showExtra,setShowExtra] = useState(false)
   const [showReselling,setShowReselling] = useState(false)
   const [resellingProducts,setResellingProducts] = useState<ResellingProduct[]>([])
+  const [buyProduct,setBuyProduct] = useState<ResellingProduct|null>(null)
+  const [buyerName,setBuyerName] = useState('')
+  const [buyerPhone,setBuyerPhone] = useState('')
+  const [buyerAddress,setBuyerAddress] = useState('')
+  const [buyQuantity,setBuyQuantity] = useState(1)
+  const [placingOrder,setPlacingOrder] = useState(false)
+  const [orderMessage,setOrderMessage] = useState('')
 
   useEffect(() => { if (!language) { setShowSplash(false); return } setShowSplash(true); const timer = window.setTimeout(() => setShowSplash(false),3000); return () => window.clearTimeout(timer) },[language])
 
@@ -157,7 +164,7 @@ export default function App() {
       </div>
     </header>
 
-    {!category && <>
+    {!category && !showReselling && <>
       <section className="hero">
         <div className="flag-line"><i/><i/><i/></div>
         <p className="eyebrow">{tr(language,'heroEyebrow')}</p>
@@ -183,9 +190,9 @@ export default function App() {
       </section>
     </>}
 
-{showReselling&&<section className="section feed-section"><div className="section-heading"><div><p className="eyebrow">RESELING</p><h2>વેચાણ માટેની વસ્તુઓ</h2></div><button className="text-button" onClick={()=>setShowReselling(false)}>← પાછા જાઓ</button></div>{resellingProducts.length===0?<div className="empty"><span>🛍️</span><b>હાલમાં કોઈ વસ્તુ ઉપલબ્ધ નથી</b><p>નવી વસ્તુઓ Admin દ્વારા ઉમેરવામાં આવશે.</p></div>:<div className="post-grid">{resellingProducts.map(item=><article className="post-card" key={item.id}><img className="post-image" src={item.image_url} alt={item.name} loading="lazy"/><div className="post-card-content"><h3>{item.name}</h3><p>{item.description}</p><div className="post-card-footer"><small><s>MRP ₹{Number(item.mrp).toFixed(2)}</s></small><b>₹{Number(item.price).toFixed(2)}</b></div></div></article>)}</div>}</section>}
+{showReselling&&<section className="section feed-section"><div className="section-heading"><div><p className="eyebrow">RESELING</p><h2>વેચાણ માટેની વસ્તુઓ</h2></div><button className="text-button" onClick={()=>{setShowReselling(false);setBuyProduct(null);setOrderMessage('')}}>← પાછા જાઓ</button></div>{orderMessage&&<div className="notice" role="status">{orderMessage}</div>}{resellingProducts.length===0?<div className="empty"><span>🛍️</span><b>હાલમાં કોઈ વસ્તુ ઉપલબ્ધ નથી</b><p>નવી વસ્તુઓ Admin દ્વારા ઉમેરવામાં આવશે.</p></div>:<div className="post-grid">{resellingProducts.map(item=><article className="post-card" key={item.id}><img className="post-image" src={item.image_url} alt={item.name} loading="lazy"/><div className="post-card-content"><h3>{item.name}</h3><p>{item.description}</p><div className="post-card-footer"><small><s>MRP ₹{Number(item.mrp).toFixed(2)}</s></small><b>₹{Number(item.price).toFixed(2)}</b></div><button className="read-more" onClick={()=>{setBuyProduct(item);setOrderMessage('')}}>ઓર્ડર કરો · COD</button></div></article>)}</div>}{buyProduct&&<div className="modal-backdrop" role="presentation" onClick={()=>setBuyProduct(null)}><article className="modal" role="dialog" aria-modal="true" aria-label="COD ઓર્ડર" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setBuyProduct(null)}>✕</button><h2>ઓર્ડર વિગતો</h2><b>{buyProduct.name}</b><p>ભાવ: ₹{Number(buyProduct.price).toFixed(2)} · માત્ર Cash on Delivery</p><form onSubmit={async e=>{e.preventDefault();if(!supabase||!buyProduct)return;setPlacingOrder(true);setOrderMessage('');const {data,error}=await supabase.from('reselling_orders').insert({product_id:buyProduct.id,product_name:buyProduct.name,unit_price:Number(buyProduct.price),quantity:buyQuantity,customer_name:buyerName.trim(),customer_phone:buyerPhone.trim(),delivery_address:buyerAddress.trim(),payment_method:'COD',status:'pending'}).select('id').single();setPlacingOrder(false);if(error){setOrderMessage('ઓર્ડર નોંધાયો નથી. કૃપા કરીને ફરી પ્રયાસ કરો. ('+error.message+')')}else{setOrderMessage('તમારો ઓર્ડર નોંધાઈ ગયો છે. ઓર્ડર નંબર: '+data.id);setBuyProduct(null);setBuyerName('');setBuyerPhone('');setBuyerAddress('');setBuyQuantity(1)}}}><label>તમારું નામ<input value={buyerName} onChange={e=>setBuyerName(e.target.value)} required minLength={2} maxLength={120}/></label><label>મોબાઇલ નંબર<input type="tel" value={buyerPhone} onChange={e=>setBuyerPhone(e.target.value)} required pattern="[0-9+() -]{10,18}" placeholder="મોબાઇલ નંબર"/></label><label>સરનામું<textarea value={buyerAddress} onChange={e=>setBuyerAddress(e.target.value)} required minLength={8} maxLength={600}/></label><label>જથ્થો<input type="number" min="1" max="20" value={buyQuantity} onChange={e=>setBuyQuantity(Math.max(1,Math.min(20,Number(e.target.value))))} required/></label><p><b>કુલ રકમ: ₹{(Number(buyProduct.price)*buyQuantity).toFixed(2)}</b></p><button type="submit" disabled={placingOrder}>{placingOrder?'ઓર્ડર નોંધાઈ રહ્યો છે...':'Cash on Delivery ઓર્ડર કન્ફર્મ કરો'}</button></form></article></div>}</section>}
 
-    <section className="section feed-section">
+    {!showReselling&&<section className="section feed-section">
       <div className="section-heading">
         <div><p className="eyebrow">{category?tr(language,'sectionInfo'):tr(language,'latest')}</p><h2>{category?(activeCategory?categoryTr(language,categories.findIndex(x=>x.slug===activeCategory.slug)):tr(language,'sectionInfo'))+' — '+tr(language,'sectionPosts'):tr(language,'recent')}</h2></div>
         {category&&<button className="text-button" onClick={()=>{setCategory('');setSearch('')}}>{'← '+tr(language,'back')}</button>}
@@ -209,12 +216,12 @@ export default function App() {
           </div>
         </article>
       } )}</div>
-    </section>
+    </section>}
 
-    <section className="about-section" id="about"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><p className="eyebrow">{tr(language,'about')}</p><h2>ARMY GROUP BILDI</h2><p>{tr(language,'aboutText')}</p></div></section>
-    <footer><img className="footer-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><b>ARMY GROUP BILDI</b><span>{tr(language,'footer')}</span></div><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer>
+    {!showReselling&&<section className="about-section" id="about"><img src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><p className="eyebrow">{tr(language,'about')}</p><h2>ARMY GROUP BILDI</h2><p>{tr(language,'aboutText')}</p></div></section>
+    <footer><img className="footer-logo" src="/agb-logo.svg" alt="ARMY GROUP BILDI લોગો"/><div><b>ARMY GROUP BILDI</b><span>{tr(language,'footer')}</span></div><small>© {new Date().getFullYear()} ARMY GROUP BILDI</small></footer>}
 
-    {selected&&<div className="modal-backdrop" role="presentation" onClick={()=>setSelected(null)}><article className="modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
+    {!showReselling&&selected&&<div className="modal-backdrop" role="presentation" onClick={()=>setSelected(null)}><article className="modal" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
       <button className="close" onClick={()=>setSelected(null)}>✕</button>
       <span className="post-category">{categoryLabel(selected.categories?.slug)}</span>
       <h2>{selected.translatedTitle || selected.original_title}</h2>
