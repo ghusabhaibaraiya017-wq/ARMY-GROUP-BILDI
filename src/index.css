@@ -195,3 +195,29 @@ body,.app{background:#fff!important;color:#1b2c40}
 .banner-dots button{width:8px;height:8px;border:1px solid #fff;border-radius:50%;padding:0;background:#ffffff80;box-shadow:0 1px 5px #0006}
 .banner-dots button.active{width:22px;border-radius:8px;background:#fff}
 @media(max-width:760px){.home-banner{margin:18px 0 22px;border-radius:12px;max-height:none}}
+
+
+/* Colorful 21-language welcome screen */
+.language-gate{min-height:100svh;padding:28px 16px 40px;display:grid;place-items:center;background:radial-gradient(circle at 8% 12%,#ffb45c55,transparent 28%),radial-gradient(circle at 92% 18%,#69b7ff55,transparent 30%),radial-gradient(circle at 80% 92%,#63c98a55,transparent 30%),linear-gradient(145deg,#fff7e9,#eef6ff 52%,#effaf1)}
+.language-welcome{width:min(100%,720px);padding:clamp(20px,4vw,38px);border-radius:30px;background:#ffffffdf;border:1px solid #fff;box-shadow:0 22px 65px #17365d20;text-align:center;position:relative;overflow:hidden;backdrop-filter:blur(12px)}
+.language-welcome:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#ff9933 0 33.33%,#fff 33.33% 66.66%,#138808 66.66%)}
+.language-welcome>img{width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 8px 12px #17365d25);margin:8px auto 5px}
+.language-kicker{font-size:12px;font-weight:900;letter-spacing:.16em;color:#1b4774;margin:5px 0 12px}
+.language-welcome h1{font-size:clamp(25px,5vw,34px);color:#142b4a;margin:8px 0}
+.language-subtitle{color:#64748b;font-size:13px;margin:0 0 23px}
+.language-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;text-align:left}
+.language-choice-grid button{min-height:58px;border:1px solid transparent;border-radius:15px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#142b4a;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#fff,#f4f8ff);box-shadow:0 5px 14px #17365d12;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.language-choice-grid button:nth-child(6n+1){background:linear-gradient(120deg,#fff0df,#fffaf3);border-color:#ffd6aa}
+.language-choice-grid button:nth-child(6n+2){background:linear-gradient(120deg,#e8f2ff,#f8fbff);border-color:#c8ddff}
+.language-choice-grid button:nth-child(6n+3){background:linear-gradient(120deg,#e8f8ed,#f8fff9);border-color:#c5e9ce}
+.language-choice-grid button:nth-child(6n+4){background:linear-gradient(120deg,#f5edff,#fcf9ff);border-color:#dfd0ff}
+.language-choice-grid button:nth-child(6n+5){background:linear-gradient(120deg,#fff0f2,#fffafb);border-color:#ffd2da}
+.language-choice-grid button:nth-child(6n){background:linear-gradient(120deg,#fff8df,#fffdf4);border-color:#f3e1a6}
+.language-choice-grid button span{font-size:10px;letter-spacing:.08em;color:#66758a;background:#ffffffb8;border-radius:20px;padding:5px 7px}
+.language-choice-grid button:hover{transform:translateY(-3px);box-shadow:0 10px 22px #17365d20;border-color:#f0a34b}
+.language-welcome>small{display:block;color:#64748b;margin-top:20px;font-size:11px}
+.dark.language-gate{background:radial-gradient(circle at 8% 12%,#b86a2c40,transparent 28%),radial-gradient(circle at 92% 18%,#2868a840,transparent 30%),linear-gradient(145deg,#101b2a,#172b40 60%,#142d25)}
+.dark .language-welcome{background:#17283bef;border-color:#344b63;box-shadow:0 22px 65px #0006}
+.dark .language-kicker,.dark .language-welcome h1{color:#f3f7fc}
+.dark .language-subtitle,.dark .language-welcome>small{color:#c0ccda}
+@media(max-width:390px){.language-choice-grid{gap:8px}.language-choice-grid button{padding:10px;font-size:13px;min-height:54px}.language-welcome{padding:22px 15px;border-radius:23px}}
