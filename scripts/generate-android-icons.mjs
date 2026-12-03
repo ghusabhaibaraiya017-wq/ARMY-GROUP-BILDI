@@ -13,10 +13,18 @@ async function makeIcon(size, output, padding = 0.16) {
     .png()
     .toBuffer();
   await sharp({
-    create: {
-      width: size, height: size, channels: 4,
-      background: navy
-    }
+    create: { width: size, height: size, channels: 4, background: navy }
+  }).composite([{ input: logo, gravity: 'center' }]).png().toFile(output);
+}
+
+async function makeAdaptiveForeground(size, output, padding = 0.22) {
+  const inner = Math.round(size * (1 - padding * 2));
+  const logo = await sharp(source)
+    .resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png()
+    .toBuffer();
+  await sharp({
+    create: { width: size, height: size, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } }
   }).composite([{ input: logo, gravity: 'center' }]).png().toFile(output);
 }
 
@@ -44,7 +52,7 @@ for (const [density, size] of Object.entries({
 
 const drawable = path.join(androidRes, 'drawable-nodpi');
 await fs.mkdir(drawable, { recursive: true });
-await makeIcon(432, path.join(drawable, 'ic_launcher_foreground.png'), 0.25);
+await makeAdaptiveForeground(432, path.join(drawable, 'ic_launcher_foreground.png'));
 
 const anydpi = path.join(androidRes, 'mipmap-anydpi-v26');
 await fs.mkdir(anydpi, { recursive: true });
