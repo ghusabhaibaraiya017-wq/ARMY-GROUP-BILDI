@@ -259,7 +259,7 @@ export default function App() {
       <button className={category==='schemes'?'active':''} onClick={()=>{setShowReselling(false);setShowFeed(false);setCategory('schemes')}}>◈<span>{tr(language,'schemes')}</span></button>
       <button className={showReselling?'active':''} onClick={()=>{setCategory('');setShowFeed(false);setShowReselling(true)}}>🛍️<span>વેચાણ</span></button>
       <button className={showFeed?'active':''} onClick={()=>{setCategory('');setShowReselling(false);setShowFeed(true)}}>🎬<span>FEED</span></button>
-    </nav>
+    </nav>}
     {!selected&&showExtra&&<ExtraMenu onClose={()=>setShowExtra(false)} language={language}/>}
   </main>
 }
