@@ -145,7 +145,7 @@ export default function App() {
   const categoryLabel = (slug?:string|null) => { const index=categories.findIndex(x=>x.slug===slug); return index>=0?categoryTr(language,index):'માહિતી' }
   const locale=({gu:'gu-IN',hi:'hi-IN',bn:'bn-BD',mr:'mr-IN',ta:'ta-IN',te:'te-IN',kn:'kn-IN',ml:'ml-IN',pa:'pa-IN',ur:'ur-PK',or:'or-IN',as:'as-IN',kok:'kok-IN',mai:'mai-IN',mni:'mni-IN',ne:'ne-NP',ks:'ks-IN',sat:'sat-IN',sd:'sd-IN',brx:'brx-IN',doi:'doi-IN'} as Record<string,string>)[language]||'en-IN'
   const mediaUrl = (item:Media) => supabase?.storage.from('agb-media').getPublicUrl(item.object_path).data.publicUrl || ''
-  const feedMediaUrl = (path:string) => /^https?:\\/\\//i.test(path) ? path : (supabase?.storage.from('agb-media').getPublicUrl(path).data.publicUrl || '')
+  const feedMediaUrl = (path:string) => /^https?:\/\//i.test(path) ? path : (supabase?.storage.from('agb-media').getPublicUrl(path).data.publicUrl || '')
 
   const chooseLanguage = (code:string) => {
     localStorage.setItem('agb-language',code)
