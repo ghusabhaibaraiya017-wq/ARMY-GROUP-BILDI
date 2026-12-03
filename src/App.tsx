@@ -228,7 +228,6 @@ export default function App() {
       {!supabase&&<div className="notice">{tr(language,'noServer')}</div>}
       <div className="post-grid">{visible.map(post=>{
         const image=post.media?.find(m=>m.media_type==='image'&&m.is_public)
-        const pdfs=post.media?.filter(m=>m.media_type==='pdf'&&m.is_public) || []
         return <article className="post-card" key={post.id}>
           {image?<img className="post-image" src={mediaUrl(image)} alt={image.alt_text || post.original_title} loading="lazy"/>:<div className="post-image post-image-placeholder" aria-hidden="true">📄</div>}
           <div className="post-card-content">
