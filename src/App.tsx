@@ -145,6 +145,7 @@ export default function App() {
   const categoryLabel = (slug?:string|null) => { const index=categories.findIndex(x=>x.slug===slug); return index>=0?categoryTr(language,index):'માહિતી' }
   const locale=({gu:'gu-IN',hi:'hi-IN',bn:'bn-BD',mr:'mr-IN',ta:'ta-IN',te:'te-IN',kn:'kn-IN',ml:'ml-IN',pa:'pa-IN',ur:'ur-PK',or:'or-IN',as:'as-IN',kok:'kok-IN',mai:'mai-IN',mni:'mni-IN',ne:'ne-NP',ks:'ks-IN',sat:'sat-IN',sd:'sd-IN',brx:'brx-IN',doi:'doi-IN'} as Record<string,string>)[language]||'en-IN'
   const mediaUrl = (item:Media) => supabase?.storage.from('agb-media').getPublicUrl(item.object_path).data.publicUrl || ''
+  const feedMediaUrl = (path:string) => /^https?:\\/\\//i.test(path) ? path : (supabase?.storage.from('agb-media').getPublicUrl(path).data.publicUrl || '')
 
   const chooseLanguage = (code:string) => {
     localStorage.setItem('agb-language',code)
@@ -202,11 +203,14 @@ export default function App() {
       </section>
     </>}
 
-{showFeed&&<section className="section feed-section">
+{showFeed&&<section className="section feed-section feed-timeline">
       <div className="section-heading"><div><p className="eyebrow">ARMY GROUP BILDI</p><h2>FEED — ફોટા અને વિડિયો</h2></div><button className="text-button" onClick={()=>setShowFeed(false)}>← પાછા જાઓ</button></div>
-      {feedPosts.length===0?<div className="empty"><span>🎬</span><b>હાલમાં કોઈ Feed પોસ્ટ ઉપલબ્ધ નથી</b><p>નવી પોસ્ટ Admin દ્વારા ઉમેરવામાં આવશે.</p></div>:<div className="post-grid">{feedPosts.map(item=><article className="post-card" key={item.id}>
-        {item.media_type==='video'?<video className="post-image feed-video" src={supabase?.storage.from('agb-media').getPublicUrl(item.media_path).data.publicUrl} controls playsInline preload="metadata"/>:<img className="post-image" src={supabase?.storage.from('agb-media').getPublicUrl(item.media_path).data.publicUrl} alt={item.title} loading="lazy"/>}
-        <div className="post-card-content"><h3>{item.title}</h3><p>{item.description}</p><small>{new Date(item.created_at).toLocaleDateString(locale)}</small></div>
+      {feedPosts.length===0?<div className="empty"><span>🎬</span><b>હાલમાં કોઈ Feed પોસ્ટ ઉપલબ્ધ નથી</b><p>નવી પોસ્ટ Admin દ્વારા ઉમેરવામાં આવશે.</p></div>:<div className="feed-post-list">{feedPosts.map(item=><article className="feed-post" key={item.id}>
+        <div className="feed-post-heading"><div className="feed-avatar">AGB</div><div className="feed-post-author"><b>ARMY GROUP BILDI</b><small>{new Date(item.created_at).toLocaleDateString(locale)}</small></div></div>
+        {item.media_type==='video'
+          ? <div className="feed-video-frame"><video className="feed-video-player" src={feedMediaUrl(item.media_path)} controls playsInline preload="metadata" controlsList="nodownload" aria-label={item.title}><source src={feedMediaUrl(item.media_path)}/></video></div>
+          : <div className="feed-photo-frame"><img className="feed-photo" src={feedMediaUrl(item.media_path)} alt={item.title} loading="lazy"/></div>}
+        <div className="feed-post-caption"><b>{item.title}</b>{item.description&&<p>{item.description}</p>}</div>
       </article>)}</div>}
     </section>}
 
